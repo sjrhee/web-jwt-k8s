@@ -1,0 +1,25 @@
+replicaCount: 1
+
+image:
+  repository: web-jwt-gen
+  pullPolicy: Never
+  tag: "v3"
+
+service:
+  type: NodePort
+  port: 80
+  targetPort: 8080
+
+resources: {}
+  # limits:
+  #   cpu: 100m
+  #   memory: 128Mi
+  # requests:
+  #   cpu: 100m
+  #   memory: 128Mi
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}

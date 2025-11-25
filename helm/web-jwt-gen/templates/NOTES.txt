@@ -1,0 +1,38 @@
+{{- if eq .Values.service.type "NodePort" }}
+설치가 완료되었습니다!
+
+애플리케이션 접속 방법:
+
+1. NodePort 확인:
+   export NODE_PORT=$(kubectl get --namespace {{ .Release.Namespace }} -o jsonpath="{.spec.ports[0].nodePort}" services {{ include "web-jwt-gen.fullname" . }})
+   export NODE_IP=$(kubectl get nodes --namespace {{ .Release.Namespace }} -o jsonpath="{.items[0].status.addresses[0].address}")
+   echo "http://$NODE_IP:$NODE_PORT/webjwtgen/"
+
+2. 또는 직접 확인:
+   kubectl get svc {{ include "web-jwt-gen.fullname" . }} -n {{ .Release.Namespace }}
+
+{{- else if eq .Values.service.type "LoadBalancer" }}
+설치가 완료되었습니다!
+
+애플리케이션 접속 방법:
+
+1. LoadBalancer IP 확인 (몇 분 소요될 수 있습니다):
+   export SERVICE_IP=$(kubectl get svc --namespace {{ .Release.Namespace }} {{ include "web-jwt-gen.fullname" . }} -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
+   echo "http://$SERVICE_IP:{{ .Values.service.port }}/webjwtgen/"
+
+{{- else if eq .Values.service.type "ClusterIP" }}
+설치가 완료되었습니다!
+
+애플리케이션 접속 방법 (클러스터 내부):
+
+1. Port-forward 사용:
+   kubectl port-forward --namespace {{ .Release.Namespace }} svc/{{ include "web-jwt-gen.fullname" . }} 8080:{{ .Values.service.port }}
+   echo "http://localhost:8080/webjwtgen/"
+
+{{- end }}
+
+Pod 상태 확인:
+  kubectl get pods -n {{ .Release.Namespace }} -l app.kubernetes.io/name={{ include "web-jwt-gen.name" . }}
+
+로그 확인:
+  kubectl logs -n {{ .Release.Namespace }} -l app.kubernetes.io/name={{ include "web-jwt-gen.name" . }}

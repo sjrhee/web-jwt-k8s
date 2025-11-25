@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-jwt-gen
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web-jwt-gen
+  template:
+    metadata:
+      labels:
+        app: web-jwt-gen
+    spec:
+      containers:
+      - name: web-jwt-gen
+        image: web-jwt-gen:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
